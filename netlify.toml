@@ -1,0 +1,7 @@
+# Konfigurasi Netlify untuk Workspace SIHALAL P3H
+# Gabungkan isi file ini dengan netlify.toml yang sudah ada (bila sudah punya),
+# jangan menimpa pengaturan [build] milik situs lain.
+
+[[edge_functions]]
+  path = "/*"
+  function = "gate"
