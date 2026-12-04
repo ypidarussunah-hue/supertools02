@@ -60,23 +60,50 @@
         #manualCopyDialog { margin: auto; padding: 1.25rem; width: min(36rem, 94vw); border: 1px solid #d4af37; border-radius: 1rem; }
         #manualCopyDialog::backdrop { background: #071426a6; }
     </style>
+
+    <style>
+        /* Penyempurnaan UI: header ringkas dan shortcut RPU/RPA di action bar. */
+        .workspace-header { border-bottom-width: 2px; }
+        .workspace-header > div:first-child { padding-top: .375rem; padding-bottom: .375rem; }
+        .workspace-header .step-nav-btn { min-height: 2rem; }
+        .pu-tools-group { max-width: 27rem; }
+        .pu-tools-link { min-height: 2.25rem; white-space: nowrap; }
+        @media (max-width: 639px) {
+            .workspace-header > div:first-child { padding-top: .5rem; padding-bottom: .5rem; }
+            .workspace-header .step-nav-btn { padding-top: .4rem; padding-bottom: .4rem; }
+            #ingredientActionBar .pu-tools-group { width: 100%; max-width: none; }
+            #ingredientActionBar .pu-tools-link { padding-left: .65rem; padding-right: .65rem; }
+            .workspace-header .workspace-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .375rem; }
+            .workspace-header .workspace-actions > button { justify-content: center; min-width: 0; padding: .35rem .45rem; font-size: 10px; }
+            .workspace-header .workspace-actions > button span { white-space: nowrap; }
+        }
+        @media (max-width: 359px) {
+            .workspace-header h1 { font-size: 12px; }
+            .workspace-header > div:first-child { padding-top: .25rem; padding-bottom: .25rem; }
+            .workspace-header > div:first-child p { display: none; }
+            .workspace-header .sidebar-reg-badge { font-size: 9px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .workspace-header *, #ingredientActionBar .pu-tools-link { transition-duration: .01ms !important; }
+        }
+    </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col pb-44 md:pb-28">
 
     <!-- ==================== HEADER RESMI LP3H DARUSSUNAH ==================== -->
-    <header class="bg-navy text-white border-b-4 border-gold shadow-lg sticky top-0 z-30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
-            <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3.5">
+    <header class="workspace-header bg-navy text-white border-b-2 border-gold shadow-lg sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
                 <!-- Identitas Lembaga & Status Koneksi -->
-                <div class="flex items-start sm:items-center gap-3.5">
-                    <div class="w-11 h-11 rounded-xl bg-white/10 border border-gold/60 flex items-center justify-center shrink-0 shadow-inner">
-                        <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-lg bg-white/10 border border-gold/60 flex items-center justify-center shrink-0 shadow-inner">
+                        <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
                         </svg>
                     </div>
                     <div class="min-w-0">
                         <div class="flex flex-wrap items-center gap-2">
-                            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">
+                            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white">
                                 Workspace SIHALAL P3H &mdash; LP3H Darussunah
                             </h1>
                             <span id="connectionBadge"
@@ -85,25 +112,25 @@
                                 <span id="connectionText">Mode Offline Cache</span>
                             </span>
                         </div>
-                        <p class="text-xs text-slate-300 mt-0.5">
+                        <p class="text-[11px] text-slate-300">
                             Alur Lengkap: <span class="text-gold-200 font-medium">1. Tab Bahan &rarr; 2. Narasi PPH</span>
                         </p>
                     </div>
                 </div>
 
                 <!-- Tombol Aksi Header -->
-                <div class="flex flex-wrap items-center gap-2">
+                <div class="workspace-actions flex flex-wrap items-center gap-1.5">
                     <button id="btnSyncSheets" type="button"
-                        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-medium text-xs sm:text-sm transition active:scale-[0.98] cursor-pointer">
-                        <svg id="syncIcon" class="w-4 h-4 text-gold-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 font-medium text-xs sm:text-sm transition active:scale-[0.98] cursor-pointer">
+                        <svg id="syncIcon" class="w-3.5 h-3.5 text-gold-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/>
                         </svg>
                         <span>Sinkronisasi</span>
                     </button>
 
                     <button id="btnOpenApiModal" type="button"
-                        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-medium text-xs sm:text-sm transition active:scale-[0.98] cursor-pointer">
-                        <svg class="w-4 h-4 text-gold-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 font-medium text-xs sm:text-sm transition active:scale-[0.98] cursor-pointer">
+                        <svg class="w-3.5 h-3.5 text-gold-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z"/>
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                         </svg>
@@ -111,16 +138,16 @@
                     </button>
 
                     <button id="btnOpenImportModal" type="button"
-                        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-medium text-xs sm:text-sm transition active:scale-[0.98] cursor-pointer">
-                        <svg class="w-4 h-4 text-gold-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 font-medium text-xs sm:text-sm transition active:scale-[0.98] cursor-pointer">
+                        <svg class="w-3.5 h-3.5 text-gold-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
                         </svg>
                         <span>Impor daftar bahan</span>
                     </button>
 
                     <button id="btnOpenAddModal" type="button"
-                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gold hover:bg-gold-600 text-navy-900 font-bold text-xs sm:text-sm shadow-sm transition active:scale-[0.98] cursor-pointer">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gold hover:bg-gold-600 text-navy-900 font-bold text-xs sm:text-sm shadow-sm transition active:scale-[0.98] cursor-pointer">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
                         </svg>
                         <span>+ Usulkan Bahan</span>
@@ -131,10 +158,10 @@
 
         <!-- ==================== BAR NAVIGASI 2 LANGKAH KERJA SIHALAL ==================== -->
         <div class="bg-navy-900/80 border-t border-white/10">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1">
                 <nav aria-label="Alur Kerja SIHALAL" class="grid grid-cols-2 gap-2">
                     <button id="stepBtn1" type="button" aria-current="step" onclick="switchWorkflowStep(1)"
-                        class="step-nav-btn flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-gold text-navy-900 shadow-sm">
+                        class="step-nav-btn flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition cursor-pointer bg-gold text-navy-900 shadow-sm">
                         <span class="flex items-center gap-2 truncate">
                             <span class="w-5 h-5 rounded-full bg-navy text-gold text-[11px] font-extrabold flex items-center justify-center shrink-0">1</span>
                             <span class="truncate">Tab Bahan</span>
@@ -143,7 +170,7 @@
                     </button>
 
                     <button id="stepBtn2" type="button" onclick="switchWorkflowStep(2)"
-                        class="step-nav-btn flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-white/10 text-slate-200 hover:bg-white/20">
+                        class="step-nav-btn flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-white/10 text-slate-200 hover:bg-white/20">
                         <span class="flex items-center gap-2 truncate">
                             <span class="w-5 h-5 rounded-full bg-white/20 text-white text-[11px] font-extrabold flex items-center justify-center shrink-0">2</span>
                             <span class="truncate">Matriks &amp; Narasi PPH</span>
@@ -487,10 +514,20 @@
                         </button>
                     </div>
 
-                    <div class="relative flex-1 sm:w-60">
-                        <input id="inputNamaPU" type="text"
-                            placeholder="Nama Pelaku Usaha (PU)..."
-                            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-navy text-xs sm:text-sm transition" />
+                    <div class="pu-tools-group flex items-center gap-2 flex-1 min-w-0 sm:w-60">
+                        <div class="relative flex-1 min-w-0">
+                            <input id="inputNamaPU" type="text"
+                                placeholder="Nama Pelaku Usaha (PU)..."
+                                class="w-full min-w-0 px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-navy text-xs sm:text-sm transition" />
+                        </div>
+                        <a class="pu-tools-link inline-flex shrink-0 items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 hover:border-emerald-300 text-xs font-bold transition focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+                           href="https://cari-rpu-rpa.netlify.app/" target="_blank" rel="noopener noreferrer"
+                           aria-label="Cari RPU dan RPA bersertifikat halal (membuka tab baru)" title="Cari RPU dan RPA bersertifikat halal">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m-1-6L10 14M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6" />
+                            </svg>
+                            <span>Cari RPU/RPA</span>
+                        </a>
                     </div>
                 </div>
 

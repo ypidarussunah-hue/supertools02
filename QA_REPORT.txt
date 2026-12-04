@@ -1,0 +1,24 @@
+LAPORAN QA - WORKSPACE SIHALAL P3H
+==================================
+Prompt template PHOTO_PPH_MASTER_PROMPT:
+SHA-256 sebelum: 257025dbff833b3fba635ee09658fea44f0f8ff0b93ad5c158bfbd2e501a286f
+SHA-256 sesudah: 257025dbff833b3fba635ee09658fea44f0f8ff0b93ad5c158bfbd2e501a286f
+Hasil: IDENTIK 100%.
+
+Validasi:
+- JavaScript inline: node --check lulus untuk seluruh script inline.
+- Browser E2E: initial render lulus.
+- Link RPU/RPA: href, target=_blank, rel=noopener noreferrer dan popup lulus.
+- Impor CSV: lulus; bahan muncul pada daftar.
+- Input Nama Pelaku Usaha: tersimpan pada localStorage (mock storage QA).
+- Pemilihan bahan: lulus.
+- Ekspor XLSX: lulus, menghasilkan Bahan_SIHALAL_UMKM_Uji_QA.xlsx.
+- Generate prompt PPH: lulus; teks bawaan muncul pada output.
+- Copy prompt: fallback manual diuji karena clipboard diblokir pada browser QA.
+- Responsivitas: 1440px, 768px, 390px, 320px lulus tanpa horizontal overflow.
+- Page JavaScript errors: 0.
+- HTML parsing: sukses; tidak ditemukan ID duplikat.
+
+Batas QA:
+- Request Google Fonts dan Google Apps Script sengaja diblokir saat tes sehingga koneksi produksi tidak diverifikasi.
+- Link RPU/RPA popup berhasil dibuat, tetapi navigasi internet eksternal diblokir oleh harness pengujian.
